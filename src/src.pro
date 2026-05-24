@@ -63,6 +63,7 @@ HEADERS += \
     sailviewer.h \
     sailviewer-panel.h \
     sailviewer-tabs.h \
+    sailwriter-3mf.h \
     sailwriter-carlson.h \
     sailwriter-dxf.h \
     sailwriter-hand.h \
@@ -115,6 +116,7 @@ SOURCES += \
     sailviewer.cpp \
     sailviewer-panel.cpp \
     sailviewer-tabs.cpp \
+    sailwriter-3mf.cpp \
     sailwriter-carlson.cpp \
     sailwriter-dxf.cpp \
     sailwriter-hand.cpp \

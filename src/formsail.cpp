@@ -25,6 +25,7 @@
 #include "sailcpp/sailworker.h"
 #include "sailwriter-carlson.h"
 #include "sailwriter-dxf.h"
+#include "sailwriter-3mf.h"
 #include "sailwriter-hand.h"
 #include "sailwriter-svg.h"
 #include "sailwriter-txt.h"
@@ -78,6 +79,7 @@ void CFormSail::languageChange()
     menuExport3d->setTitle( tr("E&xport 3D sail") );
     actionExport3dDXF->setText( tr("to &DXF") );
     actionExport3dDXFSplit->setText( tr("to DXF (split)") );
+    actionExport3d3MF->setText( tr("to &3MF") );
     actionExport3dSVG->setText( tr("to &SVG") );
     actionExport3dTXT->setText( tr("to &TXT sail") );
     actionExport3dXML->setText( tr("to &XML sail") );
@@ -156,6 +158,7 @@ void CFormSail::setupMenuBar()
     menuExport3d = new QMenu(this);
     actionExport3dDXF = menuExport3d->addAction("", this, SLOT( slotExportDXF() ) );
     actionExport3dDXFSplit = menuExport3d->addAction("", this, SLOT( slotExportDXFSplit() ) );
+    actionExport3d3MF = menuExport3d->addAction("", this, SLOT( slotExport3MF() ) );
     actionExport3dSVG = menuExport3d->addAction("", this, SLOT( slotExportSVG() ) );
     actionExport3dTXT = menuExport3d->addAction("", this, SLOT( slotExportTXT() ) );
     actionExport3dXML = menuExport3d->addAction("", this, SLOT( slotExportXML() ) );
@@ -233,6 +236,15 @@ void CFormSail::slotExportDXF()
 void CFormSail::slotExportDXFSplit()
 {
     CSailDxfWriter3d(CSailDxfWriter3d::SPLIT).writeDialog(sail);
+}
+
+
+/**
+ * Exports the 3D sail to a 3MF file (compatible with Fusion 360, FreeCAD, etc.)
+ */
+void CFormSail::slotExport3MF()
+{
+    CSailWriter3mf().writeDialog(sail);
 }
 
 
@@ -382,5 +394,3 @@ void CFormSail::slotPrintDwg()
     CSailDrawingPrinter prt(sail);
     CFormPrint(&prt, QPageLayout::Portrait).exec();
 }
-
-
