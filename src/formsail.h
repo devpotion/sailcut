@@ -44,6 +44,7 @@ private slots:
     void slotDef();
     void slotExportDXF();
     void slotExportDXFSplit();
+    void slotExport3MF();
     void slotExportSVG();
     void slotExportTXT();
     void slotExportXML();
@@ -90,6 +91,8 @@ private:
     QAction *actionExport3dDXF;
     /** Export 3D sail to DXF (one file per file) */
     QAction *actionExport3dDXFSplit;
+    /** Export 3D sail to 3MF */
+    QAction *actionExport3d3MF;
     /** Export 3D sail to SVG (2D reduction) */
     QAction *actionExport3dSVG;
     /** Export 3D sail to text */
